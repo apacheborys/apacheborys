@@ -11,7 +11,7 @@ A family of open-source packages that moves the users of an existing PHP applica
 - **Users keep their passwords.** Existing password hashes are exported as they are. At each user's first login, Keycloak verifies the old hash and replaces it with its own.
 - **The application trusts Keycloak tokens.** API requests are authenticated with Keycloak access tokens, and each token resolves to the local user. Signing keys are cached, with a bounded refresh.
 - **Changes come back as events.** User changes made in Keycloak reach the application as signed webhooks through an outbox, or through AWS SQS or GCP Pub/Sub. A catch-up reads anything missed.
-- **One core, several frameworks.** Symfony and Laravel are supported today; Yii3 and a generic PSR-15 middleware (Mezzio, Slim) are in progress.
+- **One core, several frameworks.** Symfony, Laravel and Yii3 are supported, and a generic PSR-15 middleware covers other PSR-15 stacks (Mezzio, Slim).
 
 | Package | What it is |
 |---|---|
@@ -19,11 +19,11 @@ A family of open-source packages that moves the users of an existing PHP applica
 | [keycloak-bridge-core](https://github.com/apacheborys/keycloak-bridge-core) | Framework-free core shared by the bridges: user mapping, profile bootstrap, JWT acceptance, events |
 | [symfony-keycloak-bundle](https://github.com/apacheborys/symfony-keycloak-bundle) | Symfony bundle: Security authenticator, Doctrine user mapping, password export, events |
 | [laravel-keycloak-bridge](https://github.com/apacheborys/laravel-keycloak-bridge) | Laravel bridge: `keycloak` guard, Eloquent user mapping, Artisan commands, events |
-| [yii3-keycloak-bridge](https://github.com/apacheborys/yii3-keycloak-bridge) | Yii3 bridge (in progress) |
-| [keycloak-psr15-middleware](https://github.com/apacheborys/keycloak-psr15-middleware) | PSR-15 middleware and webhook handler for any PSR-15 stack (in progress) |
+| [yii3-keycloak-bridge](https://github.com/apacheborys/yii3-keycloak-bridge) | Yii3 bridge: `yiisoft/config` and DI, PSR-15 authentication, console commands, events |
+| [keycloak-psr15-middleware](https://github.com/apacheborys/keycloak-psr15-middleware) | PSR-15 middleware and webhook handler for any PSR-15 stack |
 | [keycloak-legacy-password-hash-provider-extension](https://github.com/apacheborys/keycloak-legacy-password-hash-provider-extension) | Keycloak (Java) extension: verify-only providers for PHP and Symfony hashes (bcrypt, argon2, PBKDF2, message digest, MD5) |
 | [keycloak-event-delivery](https://github.com/apacheborys/keycloak-event-delivery) | Keycloak (Java) extension: user and admin events as signed webhooks, SQS or Pub/Sub messages, through an outbox |
-| [keycloak-cluster](https://github.com/apacheborys/keycloak-cluster) | The reproducible stand: two Keycloak nodes, PostgreSQL, and Symfony and Laravel apps that run every flow end to end. Also holds the architecture decisions and the roadmap |
+| [keycloak-cluster](https://github.com/apacheborys/keycloak-cluster) | The reproducible stand: two Keycloak nodes, PostgreSQL, and Symfony, Laravel and Yii3 apps that run every flow end to end. Also holds the architecture decisions and the roadmap |
 
 Releases are published as GitHub tags; the packages are not on Packagist yet.
 
